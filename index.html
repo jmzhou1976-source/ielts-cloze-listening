@@ -1,0 +1,514 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.5">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Times; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">&lt;!DOCTYPE html&gt;</span></p>
+<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
+<p class="p1"><span class="s1">&lt;head&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;IELTS Cloze Listening Trainer&lt;/title&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>:root { --bg:#0f172a; --panel:#111827; --muted:#94a3b8; --text:#e5e7eb; --accent:#22d3ee; --good:#22c55e; --bad:#ef4444; --card:#0b1220; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>*{box-sizing:border-box}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";background:linear-gradient(120deg,#0b1020,#0c172a 40%,#0b1020 100%);color:var(--text)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>header{padding:16px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid #1f2937;background:#0b1220cc;backdrop-filter:blur(6px);position:sticky;top:0;z-index:10}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>h1{font-size:18px;margin:0;letter-spacing:.3px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.container{display:grid;grid-template-columns:340px 1fr;gap:18px;padding:18px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.card{background:var(--card);border:1px solid #1f2937;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.panel{padding:16px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>input[type="text"], textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #223047;background:#0c1425;color:var(--text)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>textarea{min-height:120px;resize:vertical}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.row{display:flex;gap:10px;align-items:center}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn{border:1px solid #234; background:#0f1a30; color:var(--text); padding:9px 12px; border-radius:10px; cursor:pointer}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn:hover{border-color:#345}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn.primary{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#00121a;border:none}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn.ghost{background:transparent;border-color:#334155}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn.good{background:#0d2819;border-color:#14532d;color:#86efac}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.btn.warn{background:#2a1111;border-color:#7f1d1d;color:#fecaca}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.grid{display:grid;gap:10px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.pill{padding:6px 10px;border-radius:999px;background:#0e1729;border:1px solid #25314a;color:#cbd5e1;font-size:12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.section-title{font-size:14px;color:#cbd5e1;margin:6px 0 8px 0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.transcript{max-height:300px;overflow:auto;border-radius:12px;border:1px solid #1f2b43;background:#0b1220;padding:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cue{padding:8px 10px;border-radius:10px;margin:6px 0;border:1px solid transparent}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cue.active{border-color:#334155;background:#0e1728}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cue .time{font-size:11px;color:#93a3b8}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cloze{font-size:20px;line-height:1.6}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cloze input{width:auto;min-width:48px;max-width:220px;padding:6px 6px;margin:0 4px;border-radius:8px;border:1px dashed #334155;background:#0b1220;color:#e5e7eb}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cloze input.correct{background:#0f2515;border-color:#14532d}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.cloze input.wrong{background:#2a1313;border-color:#7f1d1d}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.toolbar{display:flex;flex-wrap:wrap;gap:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hintlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint{padding:6px 8px;border-radius:8px;border:1px dashed #2b3b55;color:#cbd5e1}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>details{border:1px solid #223047;border-radius:12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>summary{cursor:pointer;padding:10px 12px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.foot{padding:10px 18px;color:#93a3b8;font-size:12px;border-top:1px solid #1f2937}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.range{width:100%}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.mini{font-size:11px;color:#7aa0b8}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.flex{display:flex;align-items:center;gap:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.space{height:8px}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.yt-wrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;border:1px solid #1f2937}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>#ytFrame{position:absolute;inset:0}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.testlog{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:12px;background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:10px;white-space:pre-wrap}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.ok{color:#86efac}.fail{color:#fecaca}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===============================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">       </span>Utilities &amp; Constants</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>=============================================== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const STOPWORDS = new Set((`a,about,above,after,again,against,all,am,an,and,any,are,aren't,as,at,be,because,been,before,being,below,between,both,but,by,can't,cannot,could,couldn't,did,didn't,do,does,doesn't,doing,don't,down,during,each,few,for,from,further,had,hadn't,has,hasn't,have,haven't,having,he,he'd,he'll,he's,her,here,here's,hers,herself,him,himself,his,how,how's,i,i'd,i'll,i'm,i've,if,in,into,is,isn't,it,it's,its,itself,let's,me,more,most,mustn't,my,myself,no,nor,not,of,off,on,once,only,or,other,ought,our,ours,ourselves,out,over,own,same,shan't,she,she'd,she'll,she's,should,shouldn't,so,some,such,than,that,that's,the,their,theirs,them,themselves,then,there,there's,these,they,they'd,they'll,they're,they've,this,those,through,to,too,under,until,up,very,was,wasn't,we,we'd,we'll,we're,we've,were,weren't,what,what's,when,when's,where,where's,which,while,who,who's,whom,why,why's,with,won't,would,wouldn't,you,you'd,you'll,you're,you've,your,yours,yourself,yourselves`).split(","));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const escapeHtml = s =&gt; s.replace(/[&amp;&lt;&gt;"']/g,c=&gt;({"&amp;":"&amp;amp;","&lt;":"&amp;lt;","&gt;":"&amp;gt;","\"":"&amp;quot;","'":"&amp;#039;"}[c]));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const shuffle = a =&gt; {const b=[...a]; for(let i=b.length-1;i&gt;0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b;};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const uniqueStrings = a =&gt; [...new Set(a.map(x=&gt;x.toLowerCase()))];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function isTargetWord(w){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const clean = w.toLowerCase().replace(/[^a-z\-']/g,'');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return clean &amp;&amp; !STOPWORDS.has(clean) &amp;&amp; clean.length&gt;=5;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===============================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">       </span>WebVTT Parser</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>=============================================== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function parseVTT(text){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const lines = String(text).replace(/\r/g,'').split(/\n/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cues=[]; let i=0;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>function tsToSec(ts){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const m = ts.trim().match(/(?:(\d+):)?(\d{2}):(\d{2})\.(\d{3})/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!m) return 0; const h=+(m[1]||0), mi=+m[2], s=+m[3], ms=+m[4];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return h*3600+mi*60+s+ms/1000;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>while(i&lt;lines.length){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const line = lines[i]?.trim()||'';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!line || /^WEBVTT/i.test(line)){ i++; continue; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let startLine=i;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const timesLine = lines[i+1] &amp;&amp; lines[i+1].includes('--&gt;') ? lines[i+1] : (line.includes('--&gt;')? line : null);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!timesLine){ i++; continue; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!line.includes('--&gt;')) startLine++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const [a,b] = lines[startLine].split('--&gt;');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const start=tsToSec(a), end=tsToSec(b);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>i = startLine+1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>let txt='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>while(i&lt;lines.length &amp;&amp; lines[i].trim()!==''){ txt += (txt?'\n':'')+lines[i]; i++; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>txt = txt.replace(/&lt;[^&gt;]+&gt;/g,'').replace(/\s+/g,' ').trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(txt) cues.push({start,end,text:txt});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>i++;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return cues;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===============================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">       </span>Cloze Generator</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>=============================================== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function makeCloze(sentence,{ratio=0.4,customTargets=null}){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const words = sentence.split(/(\s+|—|\-|\.|,|;|:|!|\?|\(|\)|\[|\]|\"|')/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const answers=[]; const hints=[];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const pick = words.map((w,idx)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const core = w.match(/[A-Za-z][A-Za-z\-']*/)?.[0] || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const target = customTargets? customTargets.has(core.toLowerCase()) : isTargetWord(core);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return {idx, core, target};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const candidateIdx = pick.filter(p=&gt;p.target &amp;&amp; p.core).map(p=&gt;p.idx);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const nMask = Math.max(1, Math.round(candidateIdx.length*ratio));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const selected = new Set(shuffle(candidateIdx).slice(0,nMask));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const html = words.map((w,idx)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!selected.has(idx)) return escapeHtml(w);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const core = w.match(/[A-Za-z][A-Za-z\-']*/)?.[0]||'';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const pre = w.split(core)[0]||''; const suf = w.slice(pre.length+core.length) || '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const ans = core; answers.push({idx,answer:ans}); hints.push(ans);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>return `${escapeHtml(pre)}&lt;input data-idx="${idx}" aria-label="Fill-in" /&gt;${escapeHtml(suf)}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}).join('');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return {html,answers,hints:shuffle(uniqueStrings(hints))};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===============================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">       </span>YouTube Player: Robust Init + Diagnostics</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>=============================================== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let ytPlayer=null, ytAPIReady=false, ytPlayerReady=false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let audioEl=null; // local audio fallback</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function waitUntil(check, timeoutMs=10000, intervalMs=50){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return new Promise((resolve)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const start=Date.now();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const t=setInterval(()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if(check()){ clearInterval(t); resolve(true); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>else if(Date.now()-start&gt;timeoutMs){ clearInterval(t); resolve(false); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}, intervalMs);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.onYouTubeIframeAPIReady = function(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>ytAPIReady = true; setStatus('api', true, 'YouTube IFrame API loaded');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!ytPlayer){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ytPlayer = new YT.Player('ytFrame',{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>height:'360', width:'640', videoId:'',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>playerVars:{playsinline:1, modestbranding:1, rel:0},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>events:{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onReady:()=&gt;{ ytPlayerReady=true; setStatus('player', true, 'Player ready'); },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onStateChange:onState,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onError:onYTError</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function onState(e){ if(window.YT &amp;&amp; e.data===YT.PlayerState.PLAYING){ monitorCue(); } setStatus('state', true, 'Player state '+e.data); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function extractVideoId(url){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!url) return '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(/^[a-zA-Z0-9_-]{10,}$/.test(url)) return url; // raw ID</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const u = new URL(url);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const v = u.searchParams.get('v');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(v) return v;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const path = u.pathname.split('/').filter(Boolean);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const idx = path.findIndex(seg=&gt;['shorts','embed','live'].includes(seg));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(idx!==-1 &amp;&amp; path[idx+1]) return path[idx+1];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(u.hostname.includes('youtu.be') &amp;&amp; path[0]) return path[0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}catch(_){ /* not a URL, maybe raw id */ }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const m = String(url).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{6,})/);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return m? m[1] : String(url).trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>let mon=null, cues=[], idx=0, loop=true, autoAdvance=true, currentAnswers=[];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function monitorCue(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(mon) cancelAnimationFrame(mon);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const step=()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(!cues.length) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const t = getCurrentTime();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(t==null) { mon=requestAnimationFrame(step); return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const i = cues.findIndex(c=&gt; t&gt;=c.start-0.05 &amp;&amp; t&lt;=c.end+0.05);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(i!==-1 &amp;&amp; i!==idx){ loadCue(i,false); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>if(loop &amp;&amp; cues[idx] &amp;&amp; t&gt;cues[idx].end){ seekTo(cues[idx].start); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>mon = requestAnimationFrame(step);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>mon = requestAnimationFrame(step);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function loadCue(i,seek=true){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>idx = Math.max(0, Math.min(i, cues.length-1));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cue = cues[idx];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.querySelectorAll('.cue').forEach((n,k)=&gt; n.classList.toggle('active', k===idx));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const ratio = +document.getElementById('maskRatio').value/100;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const custom = parseCustomTargets();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const {html,answers,hints} = makeCloze(cue.text,{ratio,customTargets:custom});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>currentAnswers=answers;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cloze = document.getElementById('cloze');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cloze.innerHTML = html; bindInputs(); renderHints(hints); updateKPI();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(seek){ seekTo(cue.start); playMedia(); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function bindInputs(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.querySelectorAll('#cloze input').forEach(inp=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>inp.addEventListener('input',()=&gt;checkOne(inp));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>inp.addEventListener('keydown',e=&gt;{ if(e.key==='Enter'){ focusNext(inp); } });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const normalize = s =&gt; s.toLowerCase().replace(/[^a-z\-']/g,'').trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function checkOne(inp){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const a = currentAnswers.find(x=&gt; x.idx == inp.dataset.idx);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!a) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const ok = normalize(inp.value)===normalize(a.answer);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inp.classList.toggle('correct',ok);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>inp.classList.toggle('wrong',!ok &amp;&amp; inp.value.length&gt;1);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>updateKPI();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function focusNext(inp){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const elems=[...document.querySelectorAll('#cloze input')];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const i=elems.indexOf(inp); const n=elems[i+1]; if(n) n.focus(); else nextCue();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function renderHints(hints){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const wrap = document.getElementById('hints');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>wrap.innerHTML = '';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!document.getElementById('showHints').checked) return;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>hints.forEach(h=&gt;{ const s=document.createElement('span'); s.className='hint'; s.textContent=h; wrap.appendChild(s); });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function updateKPI(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const inputs=[...document.querySelectorAll('#cloze input')];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const total=inputs.length; const correct=inputs.filter(i=&gt;i.classList.contains('correct')).length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('kpi').textContent = total? `${correct}/${total} correct` : 'No blanks';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function ensureAPI(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ytAPIReady &amp;&amp; window.YT &amp;&amp; YT.Player) return true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return await waitUntil(()=&gt;ytAPIReady &amp;&amp; window.YT &amp;&amp; !!YT.Player, 10000, 50);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function ensurePlayer(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const ok = await ensureAPI();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!ok){ setStatus('api', false, 'YouTube API did not load'); return false; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ytPlayer &amp;&amp; ytPlayerReady) return true;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!ytPlayer){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>ytPlayer = new YT.Player('ytFrame',{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>height:'360', width:'640', videoId:'',</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>playerVars:{playsinline:1, modestbranding:1, rel:0},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>events:{ onReady:()=&gt;{ ytPlayerReady=true; setStatus('player', true, 'Player ready'); }, onStateChange:onState, onError:onYTError }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>await waitUntil(()=&gt;ytPlayerReady &amp;&amp; !!ytPlayer.loadVideoById, 8000, 50);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return ytPlayerReady;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function loadVideo(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const raw = document.getElementById('ytUrl').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const id = extractVideoId(raw);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('parsedId').textContent = id || '(none)';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!id){ alert('Please paste a valid YouTube URL or ID'); return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const ok = await ensurePlayer();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!ok){ setStatus('api', false, 'YouTube API unreachable'); return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(typeof ytPlayer.loadVideoById === 'function') { ytPlayer.loadVideoById(id); setStatus('player', true, 'Video loaded'); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>else if(typeof ytPlayer.cueVideoById === 'function') { ytPlayer.cueVideoById(id); setStatus('player', true, 'Video cued'); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>else setStatus('player', false, 'Player not ready; try again');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function prevCue(){ if(idx&gt;0) loadCue(idx-1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function nextCue(){ if(idx&lt;cues.length-1) loadCue(idx+1); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function replayCue(){ if(cues[idx]){ seekTo(cues[idx].start); playMedia(); } }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function toggleLoop(){ loop = !loop; document.getElementById('loopBtn').classList.toggle('good',loop); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function toggleAuto(){ autoAdvance = !autoAdvance; document.getElementById('autoBtn').classList.toggle('good',autoAdvance); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function revealAll(){ document.querySelectorAll('#cloze input').forEach(inp=&gt;{ const a=currentAnswers.find(x=&gt;x.idx==inp.dataset.idx); if(a){ inp.value=a.answer; checkOne(inp);} }); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function clearAnswers(){ document.querySelectorAll('#cloze input').forEach(inp=&gt;{ inp.value=''; inp.classList.remove('correct','wrong'); }); updateKPI(); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function handleVTTText(vtt){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cues = parseVTT(vtt);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const list = document.getElementById('cueList');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>list.innerHTML='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>cues.forEach((c,i)=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const div=document.createElement('div');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.className='cue';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.innerHTML = `&lt;div class="time"&gt;${fmt(c.start)} → ${fmt(c.end)}&lt;/div&gt;&lt;div&gt;${escapeHtml(c.text)}&lt;/div&gt;`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>div.addEventListener('click',()=&gt;loadCue(i));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>list.appendChild(div);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(cues.length){ loadCue(0,false); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function fmt(s){ const mm=Math.floor(s/60); const ss=Math.floor(s%60).toString().padStart(2,'0'); return `${mm}:${ss}`; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function loadFromTextarea(){ const v = document.getElementById('vtt').value.trim(); if(!v){ alert('Paste WebVTT first.'); return; } handleVTTText(v); }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function onFile(e){ const f=e.target.files?.[0]; if(!f) return; const r=new FileReader(); r.onload=()=&gt;handleVTTText(String(r.result)); r.readAsText(f); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function parseCustomTargets(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const raw = document.getElementById('targets').value.trim();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(!raw) return null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return new Set(raw.split(/[",\n]/).map(w=&gt;w.trim().toLowerCase()).filter(Boolean));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function exportProgress(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const data = { video: document.getElementById('ytUrl').value, idx, loop, autoAdvance };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const blob = new Blob([JSON.stringify(data,null,2)],{type:'application/json'});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='cloze_session.json'; a.click();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function importProgress(ev){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const f=ev.target.files?.[0]; if(!f) return; const r=new FileReader();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>r.onload=async ()=&gt;{ try{ const d=JSON.parse(r.result); document.getElementById('ytUrl').value=d.video||''; await loadVideo(); loop=!!d.loop; autoAdvance=!!d.autoAdvance; loadCue(d.idx||0,false);}catch(e){ alert('Bad session file'); } };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>r.readAsText(f);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function regenerate(){ if(!cues.length) return; loadCue(idx,false); }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// ===== Diagnostics helpers &amp; media abstraction =====</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function setStatus(type, ok, msg){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const map={api:'status-api', player:'status-player', state:'status-state', audio:'status-audio'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el=document.getElementById(map[type]); if(!el) return; el.textContent = `${type.toUpperCase()}: ${msg}`; el.style.borderColor = ok? '#14532d' : '#7f1d1d'; el.style.background = ok? '#0d2819' : '#2a1111'; }</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function getCurrentTime(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ytPlayer &amp;&amp; ytPlayer.getCurrentTime) return ytPlayer.getCurrentTime();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(audioEl) return audioEl.currentTime;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return null;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function seekTo(sec){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ytPlayer &amp;&amp; ytPlayer.seekTo) return ytPlayer.seekTo(sec,true);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(audioEl) { audioEl.currentTime = sec; return; }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function playMedia(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(ytPlayer &amp;&amp; ytPlayer.playVideo) return ytPlayer.playVideo();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if(audioEl) return audioEl.play();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function onYTError(e){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const code=e?.data; const map={2:'Invalid parameter',5:'HTML5 player error',100:'Video not found/private',101:'Embedding disabled by owner',150:'Embedding disabled by owner'};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setStatus('player', false, `YT Error ${code}: ${map[code]||'Unknown'}`);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===============================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">       </span>Wire-up</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>=============================================== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>window.addEventListener('DOMContentLoaded',()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('file').addEventListener('change',onFile);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('loadBtn').addEventListener('click',()=&gt;{ loadVideo(); });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('applyVTT').addEventListener('click',loadFromTextarea);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('prev').addEventListener('click',prevCue);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('next').addEventListener('click',nextCue);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('replay').addEventListener('click',replayCue);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('loopBtn').addEventListener('click',toggleLoop);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('autoBtn').addEventListener('click',toggleAuto);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('reveal').addEventListener('click',revealAll);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('clear').addEventListener('click',clearAnswers);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('maskRatio').addEventListener('input',()=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>document.getElementById('ratioLabel').textContent = document.getElementById('maskRatio').value+'%';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>regenerate();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('showHints').addEventListener('change',()=&gt;regenerate());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('targets').addEventListener('input',()=&gt;regenerate());</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('export').addEventListener('click',exportProgress);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('import').addEventListener('change',importProgress);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('runTests').addEventListener('click',runTests);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>// Local audio fallback</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>audioEl = document.getElementById('localAudio');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>document.getElementById('audioFile').addEventListener('change',ev=&gt;{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const f=ev.target.files?.[0]; if(!f) return; const url=URL.createObjectURL(f); audioEl.src=url; audioEl.load(); setStatus('audio', true, 'Local audio loaded');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>/* ===============================================</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">       </span>Minimal Test Suite</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>=============================================== */</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function log(t,ok){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const el=document.getElementById('testlog');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const line = `${ok? '✔':''}${ok? ' PASS':' FAIL'} - ${t}`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const span=document.createElement('div'); span.className= ok? 'ok':'fail'; span.textContent=line; el.appendChild(span);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>function runTests(){</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const logBox=document.getElementById('testlog'); logBox.innerHTML='';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const pairs=[</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['https://www.youtube.com/watch?v=dQw4w9WgXcQ','dQw4w9WgXcQ'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['https://youtu.be/dQw4w9WgXcQ?si=abc','dQw4w9WgXcQ'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['https://www.youtube.com/embed/dQw4w9WgXcQ','dQw4w9WgXcQ'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['https://www.youtube.com/shorts/dQw4w9WgXcQ','dQw4w9WgXcQ'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>['dQw4w9WgXcQ','dQw4w9WgXcQ']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>pairs.forEach(([inp,exp])=&gt; log(`extractVideoId("${inp}") → ${exp}`, extractVideoId(inp)===exp));</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const vtt=`WEBVTT\n\n00:00.000 --&gt; 00:02.000\nHello world.\n\n00:02.100 --&gt; 00:04.000\nThis is a test!`;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const cuesT = parseVTT(vtt);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>log('parseVTT returns 2 cues', cuesT.length===2);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>log('First cue text matches', cuesT[0].text==='Hello world.');</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const sentence='This technology significantly enhances productivity and sustainability in agriculture.';</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const {html,answers} = makeCloze(sentence,{ratio:1,customTargets:new Set(['productivity','sustainability'])});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const inputCount = (html.match(/&lt;input /g)||[]).length;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>log('makeCloze masks exactly target words when provided', inputCount===2 &amp;&amp; answers.length===2);</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>log('Diagnostics UI present', !!document.getElementById('status-api'));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
+<p class="p1"><span class="s1">&lt;body&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;header&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h1&gt;IELTS Cloze Listening Trainer · IELTS 7–8+&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="toolbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;button id="export" class="btn ghost"&gt;Export Session&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;label class="btn ghost" for="import" style="cursor:pointer"&gt;Import Session&lt;input id="import" type="file" accept="application/json" hidden&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;a class="btn" href="https://downsub.com/" target="_blank" rel="noopener"&gt;Get WebVTT from YouTube&lt;/a&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="container"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- LEFT: controls --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;label&gt;YouTube URL or ID&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="row"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;input id="ytUrl" type="text" placeholder="https://www.youtube.com/watch?v=..." /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;button id="loadBtn" class="btn"&gt;Load&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="space"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="yt-wrap"&gt;&lt;div id="ytFrame"&gt;&lt;/div&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="section-title"&gt;Transcript (WebVTT)&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;details open&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;summary&gt;Paste VTT or upload .vtt file&lt;/summary&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="panel"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;label for="vtt"&gt;Paste WebVTT&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;textarea id="vtt" placeholder="WEBVTT\n\n00:00.000 --&gt; 00:03.000\nThis is an example line.\n\n00:03.100 --&gt; 00:06.000\nAnother sentence here."&gt;&lt;/textarea&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div class="row" style="margin-top:8px"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button id="applyVTT" class="btn primary"&gt;Use This Transcript&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;label class="btn" for="file" style="cursor:pointer"&gt;Upload .vtt&lt;input id="file" type="file" accept=".vtt,text/vtt" hidden&gt;&lt;/label&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p class="mini"&gt;Tip: Use the "Get WebVTT from YouTube" link above to download captions for most videos, then upload or paste here.&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/details&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="section-title"&gt;Diagnostics&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="grid"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="pill" id="status-api"&gt;API: unknown&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="pill" id="status-player"&gt;Player: unknown&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="pill" id="status-state"&gt;State: -&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div class="pill" id="status-audio"&gt;Audio: none&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="mini" style="margin-top:6px"&gt;Parsed Video ID: &lt;b id="parsedId"&gt;(none)&lt;/b&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="mini"&gt;If API cannot load, try the &lt;b&gt;Local audio&lt;/b&gt; fallback below.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="section-title"&gt;Local Audio (Fallback)&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div class="row"&gt;&lt;label class="btn" for="audioFile" style="cursor:pointer"&gt;Upload audio&lt;input id="audioFile" type="file" accept="audio/*,video/mp4,video/webm" hidden&gt;&lt;/label&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;audio id="localAudio" controls style="width:100%; margin-top:8px"&gt;&lt;/audio&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;!-- RIGHT: practice area --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div class="card" style="display:flex;flex-direction:column;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="panel" style="border-bottom:1px solid #1f2937;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="toolbar"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="prev" class="btn"&gt;⟵ Prev&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="replay" class="btn"&gt;⟲ Replay&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="next" class="btn"&gt;Next ⟶&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="loopBtn" class="btn good"&gt;Loop Sentence&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="autoBtn" class="btn"&gt;Auto-Advance&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="reveal" class="btn warn"&gt;Reveal All&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button id="clear" class="btn"&gt;Clear&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;span class="pill" id="kpi"&gt;0/0 correct&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="hints" class="hintlist"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="panel" style="flex:1;min-height:220px;display:flex;flex-direction:column;gap:10px;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="section-title"&gt;Fill the blanks&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="cloze" class="cloze"&gt;Load a VTT transcript and press &lt;em&gt;Use This Transcript&lt;/em&gt;.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="panel" style="border-top:1px solid #1f2937;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="section-title"&gt;All Cues&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="cueList" class="transcript"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="panel" style="border-top:1px solid #1f2937;"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="section-title"&gt;Built-in Tests&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div class="toolbar"&gt;&lt;button id="runTests" class="btn"&gt;Run Tests&lt;/button&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div id="testlog" class="testlog" aria-live="polite"&gt;&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div class="foot"&gt;Designed for advanced IELTS listening practice: masks higher-level vocabulary (≥5 letters &amp; non-stopwords) by default. Add your own target list to focus on academic terms. Click any cue to jump and loop it.&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;!-- YouTube IFrame API --&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script src="https://www.youtube.com/iframe_api"&gt;&lt;/script&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
+<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+</body>
+</html>
